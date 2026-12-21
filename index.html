@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Social studies methods</title>
+<meta name="claude:search" content="A resource hub for a middle and secondary social studies methods course. Students browse nine course modules laid out as stops on a route map, open the slide decks, readings and example activities for each, and search or filter every resource in one list. Deep teal atlas look with contour lines and a compass rose, like a course guide or teaching methods library.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1a1b);--ink:light-dark(#152224,#e7efee);--soft:light-dark(#4b5b5d,#a9bbba);
+--sea:#0f3d3e;--sea2:light-dark(#e6efee,#132a2b);--ochre:#e3a72f;--red:light-dark(#c2381c,#f0714f);
+--line:light-dark(#d5e0df,#24403f);--card:light-dark(#ffffff,#112324)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,38px);font-weight:800}
+h3{font-size:19px;font-weight:600;line-height:1.25}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--sea);color:#fff;padding-inline:max(5vw,16px)}
+nav .wrap{display:flex;gap:4px 18px;align-items:center;flex-wrap:wrap;min-height:56px}
+nav b{font-family:Archivo,sans-serif;font-weight:800;margin-right:auto;text-decoration:none}
+nav a{text-decoration:none;padding:12px 2px;border-bottom:3px solid transparent}
+nav a[aria-current]{border-color:var(--ochre)}
+nav a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,.stop:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
+/* hero */
+.hero{background:var(--sea);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:center;position:relative}
+.hero p{max-width:60ch;color:#d6e6e4;font-size:18px}
+.hero svg.map{width:100%;height:auto;display:block}
+.search{display:flex;gap:8px;margin-top:22px;max-width:520px}
+.search input{flex:1;font:inherit;font-size:16px;padding:12px 14px;border-radius:8px;border:0;min-height:48px}
+button,.btn{font:600 16px "Source Sans 3",sans-serif;min-height:44px;padding:10px 16px;border-radius:8px;border:0;background:var(--ochre);color:#1d1606;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero svg.map{max-width:340px;margin:0 auto}}
+/* route */
+.route{background:var(--sea2)}
+.track{display:grid;grid-template-columns:repeat(9,minmax(116px,1fr));position:relative;padding-top:10px;min-width:1040px}
+.track::before{content:"";position:absolute;left:4%;right:4%;top:31px;height:8px;border-radius:4px;background:var(--sea)}
+:root[data-theme=dark] .track::before{background:#2d6a6b}
+.stop{position:relative;text-align:center;text-decoration:none;padding:0 6px 6px;border-radius:10px}
+.stop i{display:block;width:30px;height:30px;margin:7px auto 10px;border-radius:50%;background:var(--bg);border:7px solid var(--sea);position:relative}
+:root[data-theme=dark] .stop i{border-color:#2d6a6b}
+.stop[data-due] i{border-color:var(--red)}
+.stop span{display:block;font:600 15px/1.2 Archivo,sans-serif}
+.stop small{display:block;color:var(--soft);font-size:14px;margin-top:3px}
+.stop:hover span{text-decoration:underline}
+.legend{display:flex;gap:18px;flex-wrap:wrap;color:var(--soft);font-size:15px;margin-top:14px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:50%;border:4px solid var(--sea);vertical-align:-2px;margin-right:6px}
+.legend .d i{border-color:var(--red)}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-top:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.card p{margin:0;color:var(--soft);font-size:16px}
+.card a.t{text-decoration:none}
+.card a.t:hover h3{text-decoration:underline}
+.tag{display:inline-block;font-size:14px;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--sea2);color:var(--ink);margin-right:6px}
+.tag.k{background:var(--ochre);color:#1d1606}
+.meta{margin-top:auto;padding-top:6px}
+.lead{max-width:68ch;color:var(--soft);font-size:18px;margin:10px 0 0}
+/* module page */
+.mhead{background:var(--sea);color:#fff}
+.mhead p{color:#d6e6e4;max-width:66ch;font-size:18px}
+.mhead .facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:18px;font-size:16px}
+.mhead .facts b{display:block;font:800 22px Archivo,sans-serif;color:var(--ochre)}
+.cols{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+.side{background:var(--sea2);border-radius:12px;padding:20px}
+.side ul{margin:8px 0 0;padding-left:20px}
+.side li{margin:6px 0}
+.assign{border-left:6px solid var(--red);padding:4px 0 4px 14px;margin-bottom:18px}
+.assign b{font-family:Archivo,sans-serif}
+.strats{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.strats span{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:15px}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:30px}
+.pager a{text-decoration:none;font-weight:600}
+/* finder */
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.filters input,.filters select{font:inherit;font-size:16px;min-height:48px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.filters input{flex:1 1 260px}
+.count{color:var(--soft);margin-top:12px}
+.note{font-size:15px;color:var(--soft)}
+footer{background:var(--sea);color:#d6e6e4;font-size:15px}
+footer a{color:#fff}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:no-preference){.stop i{transition:transform .15s}.stop:hover i{transform:scale(1.15)}}
+</style>
+</head>
+<body>
+<nav aria-label="Site"><div class="wrap">
+<b>Social studies methods</b>
+<a href="#home" data-v="home">Home</a>
+<a href="#modules" data-v="modules">Modules</a>
+<a href="#finder" data-v="finder">Find a resource</a>
+<a href="#projects" data-v="projects">Projects</a>
+<a href="#tools" data-v="tools">Tools</a>
+</div></nav>
+
+<main id="app">
+<section id="v-home">
+<div class="band hero"><div class="wrap">
+<div>
+<h1>Methods for teaching middle and secondary social studies</h1>
+<p>Slides, readings, strategies and examples from the methods course, kept in one place so you can come back to them once you're teaching. Follow the course route below, or search everything at once.</p>
+<form class="search" id="hs"><label for="hq" hidden>Search resources</label><input id="hq" type="search" placeholder="Try “discussion”, “maps” or “rubric”"><button type="submit">Search</button></form>
+</div>
+<svg class="map" viewBox="0 0 400 340" role="img" aria-label="A compass rose over contour lines">
+<g fill="none" stroke="#2d6a6b" stroke-width="2">
+<path d="M-20 300 C60 250 120 290 190 250 S320 200 420 230"/>
+<path d="M-20 260 C70 210 130 250 200 205 S320 160 420 185"/>
+<path d="M-20 215 C80 170 140 205 205 160 S320 120 420 140"/>
+<path d="M30 120 C70 70 150 60 180 100 S150 170 90 165 S20 160 30 120Z"/>
+<path d="M60 120 C80 95 135 88 150 110 S130 145 95 143 S52 138 60 120Z"/>
+<path d="M250 60 C290 30 360 40 370 80 S330 130 290 115 S230 85 250 60Z"/>
+</g>
+<g stroke="#e3a72f" stroke-width="2" stroke-dasharray="6 7" fill="none"><path d="M40 300 C110 240 90 190 150 170 S250 150 280 90"/></g>
+<g transform="translate(250 210)">
+<circle r="78" fill="#0b3031" stroke="#e3a72f" stroke-width="2"/>
+<circle r="62" fill="none" stroke="#2d6a6b" stroke-width="1.5"/>
+<path d="M0-70 L12-12 L0 0Z" fill="#c2381c"/><path d="M0-70 L-12-12 L0 0Z" fill="#8f2814"/>
+<path d="M0 70 L12 12 L0 0Z" fill="#d6e6e4"/><path d="M0 70 L-12 12 L0 0Z" fill="#9fb8b6"/>
+<path d="M70 0 L12 12 L0 0Z" fill="#d6e6e4"/><path d="M70 0 L12-12 L0 0Z" fill="#fff"/>
+<path d="M-70 0 L-12 12 L0 0Z" fill="#9fb8b6"/><path d="M-70 0 L-12-12 L0 0Z" fill="#d6e6e4"/>
+<circle r="6" fill="#e3a72f"/>
+<text y="-84" text-anchor="middle" fill="#fff" font-family="Archivo" font-weight="800" font-size="18">N</text>
+</g>
+<circle cx="40" cy="300" r="8" fill="#e3a72f"/><circle cx="280" cy="90" r="8" fill="#c2381c"/>
+</svg>
+</div></div>
+
+<div class="band route"><div class="wrap">
+<h2>The course route</h2>
+<p class="lead">Nine stops, in the order the course runs. Red stops end with a major assignment.</p>
+<div class="scroll" style="margin-top:18px"><div class="track" id="track"></div></div>
+<div class="legend"><span><i></i>Module</span><span class="d"><i></i>Assignment due</span></div>
+</div></div>
+
+<div class="band"><div class="wrap">
+<h2>Recently added</h2>
+<div class="grid" id="recent"></div>
+</div></div>
+</section>
+
+<section id="v-modules" hidden><div class="band"><div class="wrap">
+<h2>Modules</h2>
+<p class="lead">Each module collects the slides, readings and examples for one part of the course, with the assignment it builds toward.</p>
+<div class="grid" id="mgrid"></div>
+</div></div></section>
+
+<section id="v-module" hidden></section>
+
+<section id="v-finder" hidden><div class="band"><div class="wrap">
+<h2>Find a resource</h2>
+<p class="lead">Every slide deck, reading, folder and example on the site, in one list.</p>
+<div class="filters">
+<label for="fq" hidden>Search</label><input id="fq" type="search" placeholder="Search titles and notes">
+<label for="fm" hidden>Module</label><select id="fm"><option value="">All modules</option></select>
+<label for="ft" hidden>Type</label><select id="ft"><option value="">All types</option></select>
+</div>
+<p class="count" id="fc"></p>
+<div class="grid" id="flist"></div>
+</div></div></section>
+
+<section id="v-projects" hidden><div class="band"><div class="wrap">
+<h2>Projects</h2>
+<p class="lead">Work from students in the course, and the assignments that shape it.</p>
+<div class="grid" id="agrid"></div>
+<div class="card" style="margin-top:22px"><h3>Student project gallery</h3><p>Examples shared by past students, collected in Drive. More are added each semester.</p><div class="meta"><a class="btn" href="https://drive.google.com/drive/folders/1XlubBagdrDw30N0KTWeygANr7eTE_rD-">Open the student projects folder</a></div></div>
+</div></div></section>
+
+<section id="v-tools" hidden><div class="band"><div class="wrap">
+<h2>Tools</h2>
+<p class="lead">Free or school-provided tools used in the course, and what each is good for.</p>
+<div class="grid" id="tgrid"></div>
+</div></div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+<p style="margin:0">Course text: Chapin, <i>A Practical Guide to Middle and Secondary Social Studies</i> (4th ed.). Frameworks: Texas Essential Knowledge and Skills (TEKS) and the NCSS C3 Framework.</p>
+<p style="margin:8px 0 0">Earlier materials are still in the <a href="https://drive.google.com/drive/folders/0B5YVN51uO5e_VHVYWkwzNWVCQU0">class resources folder</a>.</p>
+</div></footer>
+
+<script>
+{
+const S = id => `https://docs.google.com/presentation/d/${id}/edit?usp=sharing`;
+const D = id => `https://docs.google.com/document/d/${id}/edit?usp=sharing`;
+const F = id => `https://drive.google.com/drive/folders/${id}`;
+
+// To update the site, edit these arrays. "added" is a YYYY-MM-DD date shown in "Recently added".
+const modules = [
+ {id:"foundations",name:"Foundations",weeks:"Weeks 1–2",ch:"Chapin ch. 1",
+  sum:"What it means to be a learning architect, how the TEKS shape a course, and how to write objectives and lesson plans with backward design.",
+  take:["Teaching draws on attitudes, skills and a body of knowledge","Curriculum is intended, enacted, experienced and hidden","Objectives name content (a noun) and an observable action (a verb)","Lesson plans: objectives, TEKS, assessment, rationale, content, materials, sequence, modifications"],
+  res:[
+   ["Course intro","Slides",S("1Ej1UnEttIhcl1y4PZs8G0wflQvLjLW_ULWHmMfDsFs4"),"How the course works, policies, and the topics ahead.","2026-08-25"],
+   ["Icebreaker Jeopardy","Activity","https://www.flippity.net/v2/qs.php?k=e/2PACX-1vQD6Sqc9c22sX72oZAJSCG83Mb3fDfs6Y7I7Q5ZJqidhxUatB5vYZ1YDNYCqKh2oXpRiODRphOkvWNx","A Flippity quiz show used on the first day.","2026-08-25"],
+   ["Becoming a learning architect","Slides",S("1TIP8-nbkO6klifll-wx9qeeHDOJ0S3tG_OQ8lNlHYc4"),"Curiosity, responsibility and empowerment as teaching attitudes.","2026-08-27"],
+   ["The curriculum: your learning journey using someone else's map","Slides",S("1YtRnLMI_7Rz35Sc2Vp6CtCAsyivp6zR3bgtEpcXzQ4k"),"Reading the TEKS, and the four ways to look at curriculum.","2026-09-01"],
+   ["Learning objectives and lesson planning","Slides",S("1_Tedj4y4OGzG4I-eRgGc-e_RdnmAw4NvlS9kPJwV_LE"),"Backward design, lesson plan components, and writing measurable objectives.","2026-09-03"],
+   ["Bloom's verbs and materials","Handout",D("1toCOkRUHZ7-pZ6ty-cNy-ssS7CnxqzrOOXf0P762vsQ"),"Verbs and matching materials for each level of Bloom's taxonomy.","2026-09-08"]]},
+ {id:"bell-ringers",name:"Bell ringers",weeks:"Week 3",ch:"",
+  due:"Bell ringer activity",
+  sum:"Short opening activities that focus students, activate what they already know, and give you a few minutes to get class started.",
+  take:["5 to 10 minutes, little or no instruction needed","Used mid-lesson, the same activity is a do-now","Costa's levels of questioning move from recall to application"],
+  res:[["Inquiry bell ringer","Assignment",D("1EPBS8rNdOyNFZHYSvNv6Z2VvX0MyGoGjJOPEpzUQRfE"),"Assignment sheet for the bell ringer activity.","2026-09-08"],["Bell-ringer and do-now activities","Slides",S("1IrbU0_zZHoWmGRXpJ0SyhTd2siS_wqh_FNFVZ-UBgcw"),"Poster analysis examples and Costa's levels of questioning.","2026-09-08"]]},
+ {id:"presenting",name:"Presenting information",weeks:"Weeks 3–5",ch:"Chapin ch. 3",
+  due:"Micro-lesson",
+  sum:"Lecture done well: the teacher as content expert, performer and salesperson, slides that follow Mayer's principles, and note-taking that keeps students thinking.",
+  take:["Plant a question that needs answering","Chunk content about every 10 minutes with embedded retrieval","Mayer: cut extraneous load, manage essential load, foster generative processing"],
+  res:[["Micro-lesson presentation","Assignment",D("1wvDybFoC00iUKj-XqWWj5gi8pYn00mkJI5cm_JJP4CA"),"Assignment sheet: a 10 to 15 minute TEKS-based lesson with notes template.","2026-09-17"],["A lecture about lecture","Slides",S("1t3PyLXNQxOUJGgLHywh4-dBozhG5RWx3dPcLlLEe8Tg"),"Content expert, performer and salesperson roles.","2026-09-10"],
+   ["Note-taking strategies","Slides",S("10uUHxfe7TYOXT0NwdC3ELr0FHzsb2y_Rdekqdja96GU"),"Mayer's principles for slides and note-taking structures.","2026-09-17"]]},
+ {id:"discussion",name:"Discussion",weeks:"Weeks 5–7",ch:"Chapin ch. 4",
+  due:"Discussion framework lesson plan",
+  sum:"Discussion as practice for civic life, handling controversial topics, and a toolkit of higher-prep, lower-prep and ongoing strategies, plus grouping and cooperative learning.",
+  take:["Hess: discussion serves political equality, tolerance, fairness and deliberation","Preparation and structure matter, for you and for students","Teacher self-disclosure is a professional judgment","Start with short discussions and build up"],
+  strats:[["Gallery walk","Higher prep"],["Philosophical chairs","Higher prep"],["Pinwheel","Higher prep"],["Socratic seminar","Higher prep"],["Numbered heads together","Higher prep"],["Concentric circles","Lower prep"],["Conver-stations","Lower prep"],["Hot seat","Lower prep"],["Snowball","Lower prep"],["Listening triad","Ongoing"],["Think, pair, share","Ongoing"],["Teach, OK","Ongoing"]],
+  res:[["Discussion/cooperative learning framework","Assignment",D("1RL2MMkEpcQE74U1fux8XAzKUEFI8ljJs_6hNEvJKXjw"),"Assignment sheet: plan a 15 to 20 minute structured discussion or cooperative activity.","2026-10-01"],["Discussion about discussion","Slides",S("1Lw9oOvRvBRR8kRGFMOscJtnt3PjNv9yqWl4sUf9_M0E"),"Hess's case for discussion, and its built-in tensions.","2026-09-29"],
+   ["Discussion strategies","Slides",S("14IWEumjPlqy5GO5AO-yz_TNiDfqRpirrBXKPg4f9Bvw"),"Higher-prep, lower-prep and ongoing strategies.","2026-09-29"],
+   ["Discussion and cooperative learning strategies","Slides",S("1XXalbHJhb2QfncEnEsj6iVHMtztA8gYfJ9cS2tfGY5U"),"Strategies plus grouping and instructional implications.","2026-10-01"],
+   ["Philosophical chairs","Article","https://www.edutopia.org/article/framework-whole-class-discussions","Edutopia's framework for whole-class discussion.",""],
+   ["Pinwheel discussion","Handout","https://www.socialstudies.org/sites/default/files/pinwheel_discussion_instructions_types_of_questions.pdf","NCSS instructions and question types.",""],
+   ["Socratic seminar","Article","https://www.facinghistory.org/resource-library/teaching-strategies/socratic-seminar","Facing History's step-by-step guide.",""],
+   ["Cooperative learning","Slides",S("1Pn_72Qq9IlRel2pTsrpGFCq4n7FOFK2j2lywXhLi1zY"),"Principles and elements of cooperative learning (earlier semester).",""]]},
+ {id:"info-literacy",name:"Information literacy",weeks:"Week 8",ch:"",
+  sum:"How students can judge what they find online, from yellow journalism to pink slime sites, and how to scaffold research projects in the age of AI.",
+  take:["Misinformation has a long history: yellow journalism, propaganda, clickbait","Pink slime sites pose as local news","Research mixes complicated problems (requirements) and complex ones (people)"],
+  res:[["Information literacy in the age of fake news","Slides",S("1eVS7ZsU4tPPznfWFTmVhUvODzH3KCzGNlV1BotN_keE"),"Kinds of misleading information and how to check sources.","2026-10-13"],
+   ["Scaffolding student research","Slides",S("1Zo2lYsjCdAj6XZnzfrgZZKg9CUn_OuyVFZJZnUiQhgo"),"Toasters and cats: planning for complicated and complex problems.","2026-10-15"]]},
+ {id:"geography",name:"Geography and geospatial",weeks:"Weeks 9–11",ch:"Chapin ch. 8",
+  due:"Geospatial learning activity",
+  sum:"The five themes of geography, maps as arguments made with data, field-based data collection, and building activities in ArcGIS and StoryMaps.",
+  take:["Five themes: location, place, human-environment interaction, movement, region","Every map is an argument made with data","Layers are the characters, overlays create the plot","Three activity options: existing layers, your own layers, or student-collected data"],
+  res:[["Geospatial learning activity","Assignment",D("1T1LdHhh14IRDOB2bYV_tvkqgZs49eZuU3CQThKNR9VE"),"Assignment sheet: a learning activity where a map is the main tool.","2026-11-03"],["Creating your ArcGIS StoryMap","Guide","https://drive.google.com/file/d/1iz1NY9O6dSNltJdSGGD9zfm0rqEk-gIo/view?usp=sharing","Step-by-step PDF for building a StoryMap as a learning activity.","2026-11-03"],["Teaching geography","Slides",S("13d9rhmqYT8k-6SC6TMBSu7ecQHYz2J_1mtEfL0Afomo"),"The five themes, with a “happy place” activity.","2026-10-20"],
+   ["Maps that tell stories: using data sets","Slides",S("1hWljRms5amelETEb_rncQFKtrLVqc5ugjKGU5EqfW7U"),"Reading maps critically and finding patterns in data layers.","2026-10-22"],
+   ["Broad Street, 1854","Interactive","https://josebowen.github.io/BroadStreet1854/","An interactive version of John Snow's cholera map.",""],
+   ["Field-based data collection","Slides",S("1J5pB4As8xfKuSdvhZLCf3wafwmDqUzS6ad6svW-a2HM"),"The three options for the geospatial learning activity.","2026-10-27"],
+   ["Student geospatial example","Example","https://arcg.is/1bCTr8","A guided activity built on existing data layers.",""],
+   ["Campus scavenger hunt","Example","https://arcg.is/1b99rO4","Whose story does the campus tell? A data collection activity.",""],
+   ["Scavenger hunt results map","Example","https://arcg.is/0uvveT","The map built from the class's collected data.",""]]},
+ {id:"documents",name:"Teaching with documents",weeks:"Week 11",ch:"Chapin ch. 6–7",
+  sum:"What to consider when using primary sources with students, three myths about them, and frameworks for analyzing documents.",
+  take:["Primary sources are not automatically more reliable","Documents are evidence; students build the argument","Engagement comes from a good question and scaffolding, not the source"],
+  res:[["Teaching with documents","Slides",S("13NOkkLiTvQjCeRYsCN_KvR3rbIgfTOxGIVkQhjVYkPg"),"Three myths about primary sources and why to teach with them.","2026-11-05"],
+   ["Document analysis frameworks","Folder",F("1xMwVCRqZDnP6OxCFX2InWgGVeaO1ibfa"),"Analysis organizers and frameworks for primary sources.",""],
+   ["Teaching with original historical sources","Folder",F("1mXkMBCSqGM1arRyxs79JHVFCL4E4P-j6"),"Readings and materials on original sources.",""]]},
+ {id:"ai-games",name:"AI, games and simulations",weeks:"Week 12",ch:"",
+  due:"Games and simulations",
+  sum:"Vibe coding: describing a program in plain language and letting AI build it, then testing and refining it into a game or simulation for your classroom.",
+  take:["The loop: describe, generate, test, refine","You decide what to build and for whom; the AI writes the code","Test it the way a student would"],
+  res:[["Games and simulations (vibe coding)","Assignment",D("1Hp_wb4sXhbQnFaLGup8I7h6plAqjoqHP9YH-V9IBxuk"),"Assignment sheet: design and build a working game or simulation with AI.","2026-11-17"],["ITSD: Inquiry Through Simulation Design","Website","https://curbyalexander-lang.github.io/sdsi/","Build a playable simulation of a real decision, backing every rule with sourced evidence before AI writes the code.","2026-12-21"],["ITSD Studio planning doc","Handout",D("1Su4q4cZ3CeZNSBUDvQcnv2gPDN2ePo5-W5WsaxX_Seg"),"Make a copy, plan your simulation, then bring it into the ITSD studio.","2026-12-21"],["Intro to vibe coding","Slides",S("1p5U7-PF-jn1nQz1hJ3vLqTkURiXdLvtdb2uTtaYhNe8"),"What vibe coding is, an example game, and a demo.","2026-11-12"],
+   ["Mock trial simulation","Folder",F("1qXkwif2hCAnIR8LmWy3orUB4bR0lHevd"),"Materials for running a classroom mock trial.",""]]},
+ {id:"assessment",name:"Assessment and projects",weeks:"Weeks 13–15",ch:"Chapin ch. 5",
+  sum:"The purposes of assessment, three ways to score a project, and mini-projects that build engagement.",
+  take:["Assessment diagnoses, gives corrective feedback, and reports","Point sheet: did they include each part?","Holistic rubric: how good is it overall?","Weighted rubric: how good is each part, and which matter most?"],
+  res:[["Assessment","Slides",S("13ghvuFSefMNrJ3DlIhO9lmDQDtn4C63vszEKTKyBY2o"),"Three purposes of assessment, with practice sorting examples.","2026-11-17"],
+   ["Scoring projects","Slides",S("1_PaG3AwfeQqILtBjMuP1qUIWJOjvS7etWQis42sxPYQ"),"Point sheets, holistic and weighted rubrics, with examples.","2026-11-19"],
+   ["Mini-projects in social studies","Slides",S("1nAPHoe1eLwD1_pMn0ToSz5_5ORFGEZvzRLBkaGYT0fw"),"Short project formats for the social studies classroom.","2026-12-03"],
+   ["Mini-projects video","Video","https://youtu.be/4uiPKGTUFP0","The video shown in the mini-projects lesson.","2026-12-03"]]}
+];
+
+const assignments = [
+ ["Bell ringer activity",10,"bell-ringers","A short warm-up that activates prior knowledge and opens class."],
+ ["Micro-lesson",20,"presenting","A brief, focused teaching segment on one social studies concept."],
+ ["Discussion framework lesson plan",15,"discussion","A structured, student-centered discussion around a compelling question."],
+ ["Geospatial learning activity",15,"geography","Maps, spatial data or digital mapping tools to explore geographic content."],
+ ["Games and simulations",15,"ai-games","A game or simulation on a social studies topic, built with AI vibe coding tools."]
+];
+
+const tools = [
+ ["ITSD","https://curbyalexander-lang.github.io/sdsi/","Inquiry Through Simulation Design: plan and build an evidence-based social studies simulation with AI."],
+ ["TeachRock","https://teachrock.org/","Free, standards-aligned lessons that teach history and culture through popular music."],
+ ["Flippity","https://www.flippity.net/","Turn a Google Sheet into quiz shows, flashcards, random name pickers and more."],
+ ["Knight Lab","https://knightlab.northwestern.edu/projects/","Free storytelling tools: TimelineJS, StoryMapJS, JuxtaposeJS and others."],
+ ["ArcGIS Online","https://tcugis.maps.arcgis.com/home/index.html","Course mapping platform for data layers, Atlas, and StoryMaps. Accounts come from your instructor."],
+ ["National Geographic MapMaker","https://mapmaker.nationalgeographic.org/","Ready-made data layers for guided geography activities."]
+];
+
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const all = modules.flatMap(m => m.res.map(([t,ty,u,n,a]) => ({t,ty,u,n,a,m})));
+const card = r => `<div class="card"><a class="t" href="${esc(r.u)}"><h3>${esc(r.t)}</h3></a><p>${esc(r.n)}</p><div class="meta"><span class="tag">${esc(r.ty)}</span><a href="#${r.m.id}" class="tag" style="text-decoration:none">${esc(r.m.name)}</a></div></div>`;
+const $ = id => document.getElementById(id);
+
+$("track").innerHTML = modules.map(m => `<a class="stop" href="#${m.id}"${m.due?" data-due":""}><i></i><span>${esc(m.name)}</span><small>${esc(m.weeks)}</small></a>`).join("");
+
+$("recent").innerHTML = all.filter(r=>r.a).sort((x,y)=>y.a.localeCompare(x.a)).slice(0,6).map(card).join("");
+
+$("mgrid").innerHTML = modules.map(m => `<div class="card"><a class="t" href="#${m.id}"><h3>${esc(m.name)}</h3></a><p>${esc(m.sum)}</p><div class="meta"><span class="tag">${esc(m.weeks)}</span><span class="tag">${m.res.length} resources</span>${m.due?`<span class="tag k">${esc(m.due)}</span>`:""}</div></div>`).join("");
+
+$("agrid").innerHTML = assignments.map(([n,w,mid,d]) => { const m = modules.find(x=>x.id===mid); const sh = m.res.find(r=>r[1]==="Assignment"); return `<div class="card">${sh?`<a class="t" href="${esc(sh[2])}"><h3>${esc(n)}</h3></a>`:`<h3>${esc(n)}</h3>`}<p>${esc(d)}</p><div class="meta"><span class="tag k">${w}% of grade</span><a class="tag" style="text-decoration:none" href="#${mid}">${esc(m.name)}</a></div></div>`; }).join("");
+
+$("tgrid").innerHTML = tools.map(([n,u,d]) => `<div class="card"><a class="t" href="${esc(u)}"><h3>${esc(n)}</h3></a><p>${esc(d)}</p></div>`).join("");
+
+const types = [...new Set(all.map(r=>r.ty))].sort();
+$("fm").innerHTML += modules.map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join("");
+$("ft").innerHTML += types.map(t=>`<option>${esc(t)}</option>`).join("");
+const filter = () => {
+ const q = $("fq").value.trim().toLowerCase(), fm = $("fm").value, ft = $("ft").value;
+ const rows = all.filter(r => (!fm||r.m.id===fm) && (!ft||r.ty===ft) && (!q || (r.t+" "+r.n+" "+r.m.name).toLowerCase().includes(q)));
+ $("flist").innerHTML = rows.map(card).join("");
+ $("fc").textContent = `${rows.length} of ${all.length} resources`;
+};
+["fq","fm","ft"].forEach(i => $(i).addEventListener("input", filter));
+filter();
+
+$("hs").addEventListener("submit", e => { e.preventDefault(); $("fq").value = $("hq").value; filter(); location.hash = "finder"; });
+
+const modView = m => {
+ const i = modules.indexOf(m), p = modules[i-1], n = modules[i+1];
+ const a = assignments.find(x=>x[2]===m.id);
+ return `<div class="band mhead"><div class="wrap"><a href="#modules" style="color:#d6e6e4">All modules</a><h1 style="margin-top:10px">${esc(m.name)}</h1><p>${esc(m.sum)}</p>
+ <div class="facts"><div><b>${esc(m.weeks)}</b>In the course</div><div><b>${m.res.length}</b>Resources</div>${m.ch?`<div><b>${esc(m.ch)}</b>Reading</div>`:""}</div></div></div>
+ <div class="band"><div class="wrap cols"><div><h2>Resources</h2><div class="grid">${m.res.map(([t,ty,u,nn]) => `<div class="card"><a class="t" href="${esc(u)}"><h3>${esc(t)}</h3></a><p>${esc(nn)}</p><div class="meta"><span class="tag">${esc(ty)}</span></div></div>`).join("")}</div>
+ ${m.strats?`<h2 style="margin-top:34px">Strategy toolkit</h2><p class="lead">Strategies covered in the slides, by how much preparation they take.</p>${["Higher prep","Lower prep","Ongoing"].map(l=>`<h3 style="margin-top:18px">${l}</h3><div class="strats">${m.strats.filter(s=>s[1]===l).map(s=>`<span>${esc(s[0])}</span>`).join("")}</div>`).join("")}`:""}
+ </div><aside class="side">${a?`<div class="assign"><b>Builds toward: ${esc(a[0])}</b><br>${esc(a[3])} ${a[1]}% of the course grade.${(s=>s?`<br><a href="${esc(s[2])}">Open the assignment sheet</a>`:"")(m.res.find(r=>r[1]==="Assignment"))}</div>`:""}<h3>Key takeaways</h3><ul>${m.take.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></aside></div>
+ <div class="wrap pager">${p?`<a href="#${p.id}">Previous: ${esc(p.name)}</a>`:"<span></span>"}${n?`<a href="#${n.id}">Next: ${esc(n.name)}</a>`:""}</div></div>`;
+};
+
+const views = ["home","modules","finder","projects","tools"];
+const route = () => {
+ const h = location.hash.slice(1) || "home";
+ const m = modules.find(x=>x.id===h);
+ const v = m ? "module" : (views.includes(h) ? h : "home");
+ document.querySelectorAll("main > section").forEach(s => s.hidden = s.id !== "v-"+v);
+ if (m) $("v-module").innerHTML = modView(m);
+ document.querySelectorAll("nav a[data-v]").forEach(a => a.toggleAttribute("aria-current", a.dataset.v === (m?"modules":v)));
+ window.scrollTo(0,0);
+};
+addEventListener("hashchange", route);
+route();
+
+addEventListener("claude:export", e => e.detail.setRows("#flist", all.map(r => ({Title:r.t, Type:r.ty, Module:r.m.name, Note:r.n, Link:r.u}))));
+}
+</script>
+</body>
+</html>
