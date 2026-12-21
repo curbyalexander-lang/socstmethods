@@ -99,6 +99,7 @@ footer a{color:#fff}
 <a href="#home" data-v="home">Home</a>
 <a href="#modules" data-v="modules">Modules</a>
 <a href="#finder" data-v="finder">Find a resource</a>
+<a href="#readings" data-v="readings">Readings</a>
 <a href="#projects" data-v="projects">Projects</a>
 <a href="#tools" data-v="tools">Tools</a>
 </div></nav>
@@ -166,6 +167,13 @@ footer a{color:#fff}
 </div>
 <p class="count" id="fc"></p>
 <div class="grid" id="flist"></div>
+</div></div></section>
+
+<section id="v-readings" hidden><div class="band"><div class="wrap">
+<h2>Readings</h2>
+<p class="lead">Articles and chapters from the course readings folder, grouped as they are in Drive. Each also appears on its module's page.</p>
+<p><a class="btn" href="https://drive.google.com/drive/folders/0B5YVN51uO5e_V3ZOV0JSREV6V1E?resourcekey=0-Rj8KGERaVbFfwzJZp-4egQ">Open the whole readings folder</a></p>
+<div id="rlist"></div>
 </div></div></section>
 
 <section id="v-projects" hidden><div class="band"><div class="wrap">
@@ -265,6 +273,43 @@ const modules = [
    ["Mini-projects video","Video","https://youtu.be/4uiPKGTUFP0","The video shown in the mini-projects lesson.","2026-12-03"]]}
 ];
 
+
+// Readings: [title, Drive file id (with ?resourcekey=... if it has one), Drive folder, module id, note]
+const P = id => `https://drive.google.com/file/d/${id.split("?")[0]}/view${id.includes("?")?"?"+id.split("?")[1]:""}`;
+const readings = [
+ ["The big list of class discussion strategies","DOC:1FDvMDxY1XBRLQJO85Q4vyRyqhpJmNAiUdpWi4Mb_2SY","Discussion","discussion","A long menu of discussion formats with short how-tos."],
+ ["What is a Harkness discussion?","1Aqyp4jRK90bZKgVsNwrJbc1HMe-ZJTEl","Discussion","discussion","The student-led, round-table discussion method."],
+ ["Take a stand: educator guide","1g3AcMqqVHqhUCYT-H7UeOA3Z8Yx275vx","Discussion","discussion","A guide to the take-a-stand discussion strategy."],
+ ["Five strategies for questioning with intention (Costa)","11kjOkbiYb5kI--qtG6_idkup-a_iTrKG","Discussion","bell-ringers","Costa on planning questions for deeper thinking."],
+ ["Developing students' moral and ethical thinking through scenarios","1FX6OGoi022lBq76PeY58gSEaGYDRdHtR","Discussion","discussion","Using scenario reasoning to build ethical thinking."],
+ ["How do we discuss controversial issues that confront injustices?","1_TPPsBfWPhMSVfLxvsWamIrPBC6pe1w9","Discussion","discussion","Approaches to discussing injustice in class."],
+ ["Teaching controversial topics","1zTfDc8D1LbNW-H_rEyhvJnYFRcGYl_td","Discussion","discussion","Guidance for planning discussion of contested issues."],
+ ["Diversity in everyday discourse","1l0vzxlgTIOAVQ5FIhoxlqi0YM6iU4aHS","Discussion","discussion","How varied viewpoints shape classroom talk."],
+ ["Cooperative learning in a time of C3","10Zdh3iIRsKaU0DiZxm0n7Nase0VA5_T5","Teaching through inquiry","discussion","Pairing cooperative learning structures with C3 inquiry."],
+ ["C3 Framework for Social Studies","0B5YVN51uO5e_amFBRTVxcEluR00?resourcekey=0-HeFkBl6uFVQJsbA7bo7pAA","Teaching through inquiry","foundations","The full NCSS College, Career, and Civic Life framework."],
+ ["Building block IDM blueprint","1rrWRPR8dSwi6m2mS7rKAxEDVNAL_kajR","Teaching through inquiry","foundations","Inquiry Design Model blueprint template."],
+ ["Authentic historical inquiry in the social studies classroom","1NHrb0jDHlFe2j4J_MbSw9ws0JEvE0xio","Teaching through inquiry","documents","Designing inquiry that mirrors historians' work."],
+ ["Scaffolding historical source work using the Inquiry Design Model","1AjyD34dWm7k-JE62ZpCp97O51xfDMv_C","Teaching through inquiry","documents","Supporting students' source analysis inside an IDM inquiry."],
+ ["Building citizen historians: statues on public lands","1xQc-Q3qkscdP74_i4xVk0N9vJut29yM4","Teaching through inquiry","documents","Teaching historical analysis of public monuments."],
+ ["Digital spatial story lines","1tIkZaY90SM-SDSSZLRlnOgbSs8Ecoelm","Teaching through inquiry","geography","Telling historical stories with digital maps."],
+ ["Meaning making through digital maps","1sFC9rHZiCua4aNb9QwO6G3fvYiXNNU5s","Teaching through inquiry","geography","How students build understanding with digital mapping."],
+ ["The multidimensional media literacy and engagement framework","1CVS_uXPFemPZOi5fuvZxWE8zCEDmyypD","Teaching through inquiry","info-literacy","A framework for media literacy and civic engagement."],
+ ["McGrew et al.","0B5YVN51uO5e_cDA5TVV0OWpGMTQ?resourcekey=0-QtSjX-8Wsae0XSGIvmjf-g","Culture and society","info-literacy","Research on how students evaluate online information."],
+ ["Barton (2005)","0B5YVN51uO5e_MXZweFJ0cVZkYVE?resourcekey=0-xNVwVt_eJoHxxffeClk_LA","Teaching with documents","documents","Barton on primary sources in history teaching (week 12 reading)."],
+ ["Getting serious about sourcing","1xAQR9rxHfHsfxDNVtH4ujj8foEooXI_l","Teaching with documents","documents","Teaching students to source documents."],
+ ["Document analysis tools","16Llt3HJy4d2EIE_Jz2-SCjgoiik1hjML","Teaching with documents","documents","Organizers for analyzing different kinds of sources."],
+ ["Finding Aaron: documents","1VyZEytjHsR40JCJj5CtirMu8FforIW_w","Teaching with documents","documents","A document set for a classroom investigation."],
+ ["The Battle of Lexington and Concord","1mUpSwYmp15Sh5kuyLaWP1TYqiDuqHvK1","Teaching with documents","documents","Conflicting accounts of the battle for sourcing practice."],
+ ["Elvis and Nixon","1JkvpIlnl31S8ONbmb1a1sI4Kw8y5k8km","Teaching with documents","documents","A document set on the 1970 White House meeting."],
+ ["VanSledright (2011)","0B5YVN51uO5e_WGtxMUQ4aXNwRzg?resourcekey=0-WedVC-6YeG3tv1T85OFXiQ","Teaching history","documents","VanSledright on historical thinking."],
+ ["Why students don't love history","1pehL0qwW5lWvZidOvIlRQxktD2fl-Dxp","Teaching history","foundations","Why history class often falls flat, and what helps."],
+ ["The farmer and the cowman in the classroom","1Ti1vuHBsZEGoiaUXuIA7GJI16dnWoMBC","Teaching through art","documents","Using art and music as sources in social studies."],
+ ["America's \"third reconstruction\" comes down to a single choice","1ef95KUcWpiD8glFlKoRPJBKmIkVId5zg","Culture and society","foundations","An essay on race, democracy and the present moment."],
+ ["Disrupting inequity by building instruction from each student's brilliance","1WL9BmMLFmbm72RRaEpr-3vhOSHuDMo2y","Culture and society","foundations","Planning instruction from students' strengths."],
+ ["Culturally responsive-sustaining education","1I4kll-4Gv_JycAQBRhFry5h9kwEggY2i","Culture and society","foundations","A guide to culturally responsive-sustaining teaching."]
+];
+readings.forEach(([t,id,g,mid,n]) => modules.find(m=>m.id===mid).res.push([t,"Reading",id.startsWith("DOC:")?D(id.slice(4)):P(id),n,""]));
+
 const assignments = [
  ["Bell ringer activity",10,"bell-ringers","A short warm-up that activates prior knowledge and opens class."],
  ["Micro-lesson",20,"presenting","A brief, focused teaching segment on one social studies concept."],
@@ -286,6 +331,8 @@ const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const all = modules.flatMap(m => m.res.map(([t,ty,u,n,a]) => ({t,ty,u,n,a,m})));
 const card = r => `<div class="card"><a class="t" href="${esc(r.u)}"><h3>${esc(r.t)}</h3></a><p>${esc(r.n)}</p><div class="meta"><span class="tag">${esc(r.ty)}</span><a href="#${r.m.id}" class="tag" style="text-decoration:none">${esc(r.m.name)}</a></div></div>`;
 const $ = id => document.getElementById(id);
+const ext = () => document.querySelectorAll('a[href^="http"]').forEach(a => { a.target = "_blank"; a.rel = "noopener"; });
+
 
 $("track").innerHTML = modules.map(m => `<a class="stop" href="#${m.id}"${m.due?" data-due":""}><i></i><span>${esc(m.name)}</span><small>${esc(m.weeks)}</small></a>`).join("");
 
@@ -293,7 +340,7 @@ $("recent").innerHTML = all.filter(r=>r.a).sort((x,y)=>y.a.localeCompare(x.a)).s
 
 $("mgrid").innerHTML = modules.map(m => `<div class="card"><a class="t" href="#${m.id}"><h3>${esc(m.name)}</h3></a><p>${esc(m.sum)}</p><div class="meta"><span class="tag">${esc(m.weeks)}</span><span class="tag">${m.res.length} resources</span>${m.due?`<span class="tag k">${esc(m.due)}</span>`:""}</div></div>`).join("");
 
-$("agrid").innerHTML = assignments.map(([n,w,mid,d]) => { const m = modules.find(x=>x.id===mid); const sh = m.res.find(r=>r[1]==="Assignment"); return `<div class="card">${sh?`<a class="t" href="${esc(sh[2])}"><h3>${esc(n)}</h3></a>`:`<h3>${esc(n)}</h3>`}<p>${esc(d)}</p><div class="meta"><span class="tag k">${w}% of grade</span><a class="tag" style="text-decoration:none" href="#${mid}">${esc(m.name)}</a></div></div>`; }).join("");
+$("agrid").innerHTML = assignments.map(([n,w,mid,d]) => { const m = modules.find(x=>x.id===mid); const sh = m.res.find(r=>r[1]==="Assignment"); return `<div class="card">${sh?`<a class="t" href="${esc(sh[2])}"><h3>${esc(n)}</h3></a>`:`<h3>${esc(n)}</h3>`}<p>${esc(d)}</p><div class="meta"><a class="tag" style="text-decoration:none" href="#${mid}">${esc(m.name)}</a></div></div>`; }).join("");
 
 $("tgrid").innerHTML = tools.map(([n,u,d]) => `<div class="card"><a class="t" href="${esc(u)}"><h3>${esc(n)}</h3></a><p>${esc(d)}</p></div>`).join("");
 
@@ -304,6 +351,7 @@ const filter = () => {
  const q = $("fq").value.trim().toLowerCase(), fm = $("fm").value, ft = $("ft").value;
  const rows = all.filter(r => (!fm||r.m.id===fm) && (!ft||r.ty===ft) && (!q || (r.t+" "+r.n+" "+r.m.name).toLowerCase().includes(q)));
  $("flist").innerHTML = rows.map(card).join("");
+ ext();
  $("fc").textContent = `${rows.length} of ${all.length} resources`;
 };
 ["fq","fm","ft"].forEach(i => $(i).addEventListener("input", filter));
@@ -318,11 +366,13 @@ const modView = m => {
  <div class="facts"><div><b>${esc(m.weeks)}</b>In the course</div><div><b>${m.res.length}</b>Resources</div>${m.ch?`<div><b>${esc(m.ch)}</b>Reading</div>`:""}</div></div></div>
  <div class="band"><div class="wrap cols"><div><h2>Resources</h2><div class="grid">${m.res.map(([t,ty,u,nn]) => `<div class="card"><a class="t" href="${esc(u)}"><h3>${esc(t)}</h3></a><p>${esc(nn)}</p><div class="meta"><span class="tag">${esc(ty)}</span></div></div>`).join("")}</div>
  ${m.strats?`<h2 style="margin-top:34px">Strategy toolkit</h2><p class="lead">Strategies covered in the slides, by how much preparation they take.</p>${["Higher prep","Lower prep","Ongoing"].map(l=>`<h3 style="margin-top:18px">${l}</h3><div class="strats">${m.strats.filter(s=>s[1]===l).map(s=>`<span>${esc(s[0])}</span>`).join("")}</div>`).join("")}`:""}
- </div><aside class="side">${a?`<div class="assign"><b>Builds toward: ${esc(a[0])}</b><br>${esc(a[3])} ${a[1]}% of the course grade.${(s=>s?`<br><a href="${esc(s[2])}">Open the assignment sheet</a>`:"")(m.res.find(r=>r[1]==="Assignment"))}</div>`:""}<h3>Key takeaways</h3><ul>${m.take.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></aside></div>
+ </div><aside class="side">${a?`<div class="assign"><b>Builds toward: ${esc(a[0])}</b><br>${esc(a[3])}${(s=>s?`<br><a href="${esc(s[2])}">Open the assignment sheet</a>`:"")(m.res.find(r=>r[1]==="Assignment"))}</div>`:""}<h3>Key takeaways</h3><ul>${m.take.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></aside></div>
  <div class="wrap pager">${p?`<a href="#${p.id}">Previous: ${esc(p.name)}</a>`:"<span></span>"}${n?`<a href="#${n.id}">Next: ${esc(n.name)}</a>`:""}</div></div>`;
 };
 
-const views = ["home","modules","finder","projects","tools"];
+const groups = [...new Set(readings.map(x=>x[2]))];
+$("rlist").innerHTML = groups.map(g => `<h3 style="margin-top:28px;font-size:24px">${esc(g)}</h3><div class="grid" style="margin-top:12px">${all.filter(r=>r.ty==="Reading"&&readings.find(x=>x[0]===r.t)[2]===g).map(card).join("")}</div>`).join("");
+const views = ["home","modules","finder","readings","projects","tools"];
 const route = () => {
  const h = location.hash.slice(1) || "home";
  const m = modules.find(x=>x.id===h);
@@ -330,6 +380,7 @@ const route = () => {
  document.querySelectorAll("main > section").forEach(s => s.hidden = s.id !== "v-"+v);
  if (m) $("v-module").innerHTML = modView(m);
  document.querySelectorAll("nav a[data-v]").forEach(a => a.toggleAttribute("aria-current", a.dataset.v === (m?"modules":v)));
+ ext();
  window.scrollTo(0,0);
 };
 addEventListener("hashchange", route);
